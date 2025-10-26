@@ -1,0 +1,121 @@
+//- file: location-goa.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Goa 
+      p.lead India - The Beach Paradise of India
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900&h=450&fit=crop', alt='Goa Beaches')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            small.text-muted &nbsp; (4.8 Stars based on 15,200 Reviews)
+          p.address.text-muted Goa, India
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Goa is famous for its pristine beaches, vibrant nightlife, Portuguese heritage, and delicious seafood. A perfect blend of Indian and Portuguese cultures makes it a unique destination.
+          p.text-justify **Must-See:** Baga Beach, Calangute Beach, Old Goa Churches, and Dudhsagar Falls.
+
+      // Hotels Section
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🏨 Hotels in Goa
+          .row.g-3
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=200&fit=crop', alt='Goa Beach Resort')
+                .card-body
+                  h5.card-title Goa Beach Resort
+                  p.card-text.small ⭐⭐⭐⭐⭐ 4.8 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹4,200/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Goa') Book Now
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=300&h=200&fit=crop', alt='Calangute Inn')
+                .card-body
+                  h5.card-title Calangute Inn
+                  p.card-text.small ⭐⭐⭐⭐ 4.2 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹2,800/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Goa') Book Now
+
+      // Transport Section
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🚗 Transport to Goa
+          .row.g-3
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-plane.fa-2x.text-primary.mb-2
+                  h5.card-title Flight
+                  p.card-text From ₹4,500
+                  a.btn.btn-sm.btn-primary(href='/transport') Book Flight
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-train.fa-2x.text-success.mb-2
+                  h5.card-title Train
+                  p.card-text From ₹1,200
+                  a.btn.btn-sm.btn-success(href='/transport') Book Train
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-car.fa-2x.text-warning.mb-2
+                  h5.card-title Car Rental
+                  p.card-text From ₹1,800/day
+                  a.btn.btn-sm.btn-warning(href='/rentals') Rent Car
+
+      .row.mb-4.g-4
+        .col-12.col-md-6
+          .card.card-primary.shadow-sm
+            .card-body
+              h2.card-title.h5 Best Time to Visit
+              p.card-text **Nov - Feb:** Perfect weather for beaches.
+              p.card-text **Mar - May:** Hot but good for water sports.
+        .col-12.col-md-6
+          .card.card-primary.shadow-sm
+            .card-body
+              h2.card-title.h5 Key Features
+              span.badge.bg-warning.text-dark.m-1 Beach Resorts
+              span.badge.bg-warning.text-dark.m-1 Nightlife
+              span.badge.bg-warning.text-dark.m-1 Water Sports
+              hr
+              button.btn.btn-success.btn-sm.me-2 Book Beach Tour
+              button.btn.btn-outline-primary.btn-sm Check Deals
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Your Travel Companion
+          p.lead.mb-3 **Yatra** helps you craft the perfect beach vacation.
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(type='button', onclick="addToItinerary('Goa, India')") **+ Add to Itinerary**
+          p.small.text-muted.text-center Plan your perfect Goa trip with hotels, transport, and activities.
+          hr
+          h3.h6.mb-2 Quick Links
+          ul.list-group.list-group-flush
+            li.list-group-item.bg-light: a(href="/hotels?destination=Goa").text-decoration-none **View All Hotels**
+            li.list-group-item.bg-light: a(href="/transport").text-decoration-none **Book Transport**
+            li.list-group-item.bg-light: a(href="/rentals").text-decoration-none **Rent Vehicle**
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

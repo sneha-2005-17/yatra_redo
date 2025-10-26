@@ -1,0 +1,106 @@
+//- file: location-munnar.jade
+extends layout
+
+block content
+    // === 1. TOP BANNER AND MAIN INFO SECTION ===
+    .row.banner.bg-light.pt-4.pb-4
+        .col-12
+            h1.display-4 Munnar 
+            p.lead Kerala, India - The Hill Station of South India
+
+    .row
+        // === IMAGE & MAIN CONTENT COLUMN (LEFT) ===
+        .col-12.col-lg-8
+            // Hero Image
+            .row.mb-4
+                .col-12
+                    img.img-fluid.rounded.shadow-sm(src='https://placehold.co/900x450/4CAF50/FFFFFF?text=Munnar+Tea+Gardens', alt='Munnar Tea Gardens')
+
+            // Sub-row for Rating and Address
+            .row.mb-3
+                .col-12
+                    p.rating
+                        i.fas.fa-star.text-warning
+                        i.fas.fa-star.text-warning
+                        i.fas.fa-star.text-warning
+                        i.fas.fa-star.text-warning
+                        i.far.fa-star.text-warning
+                        small.text-muted &nbsp; (4.2 Stars based on 9,800 Reviews)
+                    p.address.text-muted Idukki District, Kerala, India
+
+            // Overview Section
+            .row.mb-4
+                .col-12
+                    h2.h4.mb-3 Overview
+                    p.text-justify Munnar is famous for its sprawling tea plantations, picturesque hills, and winding lanes. Situated at the convergence of three mountain streams, it is a biodiversity hotspot and a popular retreat from the plains.
+                    p.text-justify **Must-See:** The Eravikulam National Park (to see the Nilgiri Tahr) and the scenic Mattupetty Dam.
+
+            // Hours, Facilities, and Booking Links (Placeholder content)
+            .row.mb-4.g-4
+                .col-12.col-md-6
+                    .card.card-primary.shadow-sm
+                        .card-body
+                            h2.card-title.h5 Best Time to Visit
+                            p.card-text **Sep - May:** Ideal weather for sightseeing.
+                            p.card-text **June - Aug:** Monsoon season (lush green, but heavy rain).
+                
+                .col-12.col-md-6
+                    .card.card-primary.shadow-sm
+                        .card-body
+                            h2.card-title.h5 Key Features & Planning
+                            span.badge.bg-warning.text-dark.m-1: i.fa.fa-check &nbsp; **Hill Resorts**
+                            span.badge.bg-warning.text-dark.m-1: i.fa.fa-wallet &nbsp; **Mid-Range Budget**
+                            span.badge.bg-warning.text-dark.m-1: i.fa.fa-route &nbsp; **Local Guide Links**
+                            hr
+                            button.btn.btn-success.btn-sm.me-2 **Book Taxi/Jeep Tour**
+                            button.btn.btn-outline-primary.btn-sm **Check Homestay Deals**
+
+            // SIMILAR DESTINATIONS SECTION
+            .row.mb-5
+                .col-12
+                    h2.h4.mb-4 Similar Hill Stations
+                    .row.g-3
+                        .col-12.col-md-6
+                            .card.h-100.shadow-sm
+                                .row.g-0
+                                    .col-4
+                                        img.img-fluid.rounded-start(src='https://placehold.co/150x150/F8BBD0/000000?text=Ooty', alt='Ooty')
+                                    .col-8
+                                        .card-body.p-3
+                                            h5.card-title.h6.mb-1 Ooty
+                                            p.card-text.small.text-muted Tamil Nadu, India
+                                            span.rating.small
+                                                i.fas.fa-star.text-success (4.0)
+
+                        .col-12.col-md-6
+                            .card.h-100.shadow-sm
+                                .row.g-0
+                                    .col-4
+                                        img.img-fluid.rounded-start(src='https://placehold.co/150x150/BBDEFB/000000?text=Wayanad', alt='Wayanad')
+                                    .col-8
+                                        .card-body.p-3
+                                            h5.card-title.h6.mb-1 Wayanad
+                                            p.card-text.small.text-muted Kerala, India
+                                            span.rating.small
+                                                i.fas.fa-star.text-success (4.5)
+
+
+        // === RIGHT COLUMN: ITINERARY AND ACTION PANEL ===
+        .col-12.col-lg-4
+            .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+                .card-body
+                    h2.h5.card-title.text-primary Your Travel Companion
+                    p.lead.mb-3 **Yatra** helps you craft the perfect, personalized trip.
+
+                    // Personalized Itinerary Form/Button - CALLS JAVASCRIPT
+                    .d-grid.gap-2.mb-3
+                        button.btn.btn-primary.btn-lg(type='button', onclick="addToItinerary('Munnar, Kerala')") **+ Add to Personalized Itinerary**
+                    
+                    p.small.text-muted.text-center Enter your dates and budget to automatically integrate **Munnar** into your custom day-by-day plan.
+
+                    hr
+                    
+                    h3.h6.mb-2 Trip Planning Tools
+                    ul.list-group.list-group-flush
+                        li.list-group-item.bg-light: a(href="#").text-decoration-none **View Nearby Waterfalls**
+                        li.list-group-item.bg-light: a(href="#").text-decoration-none **Map: Route & Directions**

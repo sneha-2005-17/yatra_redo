@@ -1,0 +1,43 @@
+//- file: location-udaipur.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Udaipur
+      p.lead City of Lakes - Venice of the East
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=900&h=450&fit=crop&auto=format&q=80', alt='Udaipur City Palace')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star-half-alt.text-warning
+            small.text-muted &nbsp; (4.7 Stars based on 11,500 Reviews)
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Known as the City of Lakes, Udaipur is famous for its stunning palaces, romantic lakes, and rich Rajasthani culture. A perfect destination for luxury and heritage tourism.
+          p.text-justify **Must-See:** City Palace, Lake Pichola, Jag Mandir, and Saheliyon Ki Bari.
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Lake City Experience
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(onclick="addToItinerary('Udaipur')") + Add to Itinerary
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

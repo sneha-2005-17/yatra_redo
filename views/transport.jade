@@ -1,0 +1,186 @@
+//- file: transport.jade
+extends layout
+
+block content
+  .row
+    .col-12
+      h1.mb-4 Transport Booking ✈️🚂🚌
+      p.lead.text-muted Find and book flights, trains, and buses for your journey.
+
+  // Search Form
+  .card.shadow-sm.p-4.mb-4
+    h5.card-title Find Your Transport
+    form#transportSearchForm
+      .row.g-3
+        .col-md-3
+          select.form-select#transportType
+            option(value='flight') ✈️ Flight
+            option(value='train') 🚂 Train
+            option(value='bus') 🚌 Bus
+        .col-md-3
+          input.form-control#fromLocation(type='text', placeholder='From City', required)
+        .col-md-3
+          input.form-control#toLocation(type='text', placeholder='To City', required)
+        .col-md-2
+          input.form-control#departureDate(type='date', required)
+        .col-md-1
+          button.btn.btn-primary.w-100(type='submit') Search
+
+  // Results Section
+  #transportResults.mt-4
+    // Flight Options
+    #flightOptions
+      h4.h5.mb-3 ✈️ Available Flights
+      .row.g-4
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 IndiGo 6E-123
+                span.badge.bg-success Economy
+              p.card-text.small.text-muted#flightRoute1
+                i.fas.fa-plane.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 2h 15m | Departure: 08:30
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹4,500
+                button.btn.btn-success.btn-sm(onclick='bookTransport("IndiGo 6E-123", "flight", 4500)') Book Now
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 Air India AI-456
+                span.badge.bg-warning Business
+              p.card-text.small.text-muted#flightRoute2
+                i.fas.fa-plane.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 2h 30m | Departure: 14:15
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹8,500
+                button.btn.btn-success.btn-sm(onclick='bookTransport("Air India AI-456", "flight", 8500)') Book Now
+
+    // Train Options
+    #trainOptions(style='display: none;')
+      h4.h5.mb-3 🚂 Available Trains
+      .row.g-4
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 Rajdhani Express
+                span.badge.bg-success AC 2 Tier
+              p.card-text.small.text-muted#trainRoute1
+                i.fas.fa-train.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 16h 30m | Departure: 20:00
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹2,800
+                button.btn.btn-success.btn-sm(onclick='bookTransport("Rajdhani Express", "train", 2800)') Book Now
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 Shatabdi Express
+                span.badge.bg-info AC Chair Car
+              p.card-text.small.text-muted#trainRoute2
+                i.fas.fa-train.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 8h 15m | Departure: 06:00
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹1,200
+                button.btn.btn-success.btn-sm(onclick='bookTransport("Shatabdi Express", "train", 1200)') Book Now
+
+    // Bus Options
+    #busOptions(style='display: none;')
+      h4.h5.mb-3 🚌 Available Buses
+      .row.g-4
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 RedBus Volvo
+                span.badge.bg-success AC Sleeper
+              p.card-text.small.text-muted#busRoute1
+                i.fas.fa-bus.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 12h 30m | Departure: 21:00
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹1,500
+                button.btn.btn-success.btn-sm(onclick='bookTransport("RedBus Volvo", "bus", 1500)') Book Now
+        .col-md-6
+          .card.shadow-sm.h-100
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0 Orange Tours
+                span.badge.bg-warning Semi-Sleeper
+              p.card-text.small.text-muted#busRoute2
+                i.fas.fa-bus.me-1 Enter locations and search
+              p.card-text.small.text-muted
+                i.fas.fa-clock.me-1 14h 15m | Departure: 19:30
+              .d-flex.justify-content-between.align-items-center
+                h4.text-primary.mb-0 ₹950
+                button.btn.btn-success.btn-sm(onclick='bookTransport("Orange Tours", "bus", 950)') Book Now
+
+block scripts
+  script.
+    document.getElementById('transportSearchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const transportType = document.getElementById('transportType').value;
+      const fromLocation = document.getElementById('fromLocation').value;
+      const toLocation = document.getElementById('toLocation').value;
+      
+      // Hide all options
+      document.getElementById('flightOptions').style.display = 'none';
+      document.getElementById('trainOptions').style.display = 'none';
+      document.getElementById('busOptions').style.display = 'none';
+      
+      // Update route info based on transport type
+      if (transportType === 'flight') {
+        document.getElementById('flightRoute1').innerHTML = `<i class="fas fa-plane me-1"></i> ${fromLocation} → ${toLocation}`;
+        document.getElementById('flightRoute2').innerHTML = `<i class="fas fa-plane me-1"></i> ${fromLocation} → ${toLocation}`;
+      } else if (transportType === 'train') {
+        document.getElementById('trainRoute1').innerHTML = `<i class="fas fa-train me-1"></i> ${fromLocation} → ${toLocation}`;
+        document.getElementById('trainRoute2').innerHTML = `<i class="fas fa-train me-1"></i> ${fromLocation} → ${toLocation}`;
+      } else if (transportType === 'bus') {
+        document.getElementById('busRoute1').innerHTML = `<i class="fas fa-bus me-1"></i> ${fromLocation} → ${toLocation}`;
+        document.getElementById('busRoute2').innerHTML = `<i class="fas fa-bus me-1"></i> ${fromLocation} → ${toLocation}`;
+      }
+      
+      // Show selected option
+      document.getElementById(transportType + 'Options').style.display = 'block';
+      
+      showNotification(`Found ${transportType} options from ${fromLocation} to ${toLocation}`, 'success');
+    });
+    
+    function bookTransport(serviceName, type, price) {
+      const bookingId = 'YTR' + Date.now();
+      const modal = document.createElement('div');
+      modal.innerHTML = `
+        <div class="modal fade" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Booking Confirmed! 🎉</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body text-center">
+                <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                <h4>${serviceName} booking confirmed!</h4>
+                <p class="mb-2"><strong>Booking ID:</strong> ${bookingId}</p>
+                <p class="mb-2"><strong>Amount:</strong> ₹${price}</p>
+                <p class="text-muted">Confirmation details sent to your email</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+      const bsModal = new bootstrap.Modal(modal.querySelector('.modal'));
+      bsModal.show();
+      modal.querySelector('.modal').addEventListener('hidden.bs.modal', () => modal.remove());
+    }
+    
+    // Set min date to today
+    document.getElementById('departureDate').min = new Date().toISOString().split('T')[0];

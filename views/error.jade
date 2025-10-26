@@ -1,0 +1,41 @@
+//- file: error.jade
+extends layout
+
+block content
+  - var title = (error && error.status) ? ('Error ' + error.status + ' - Yatra') : 'Error - Yatra'
+  - var errorMessage = (error && error.message) ? error.message : 'An unexpected error occurred'
+  - var errorStatus = (error && error.status) ? error.status : 500
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-8.text-center
+        .error-page.p-5.bg-white.shadow-sm.rounded
+          if error && error.status === 404
+            h1.display-1.text-danger
+              i.fas.fa-exclamation-circle
+            h2.mb-4 404 - Page Not Found
+            p.lead.text-muted The page you're looking for doesn't exist or has been moved.
+          else
+            h1.display-1.text-warning
+              i.fas.fa-exclamation-triangle
+            h2.mb-4 #{(error && error.status) ? error.status : 500} - Server Error
+            p.lead.text-muted Something went wrong on our end.
+
+          if error && process.env.NODE_ENV === 'development'
+            .alert.alert-danger.mt-4
+              h4.alert-heading Technical Details
+              p.mb-0= (typeof message !== 'undefined' && message) ? message : (error.message || '')
+              if error.stack
+                pre.mt-3.p-3.bg-light.rounded
+                  code= error.stack
+
+          .mt-4
+            a.btn.btn-primary.btn-lg.me-3(href='/')
+              i.fas.fa-home.me-2
+              | Back to Home
+            a.btn.btn-outline-primary.btn-lg(href='/explore')
+              i.fas.fa-globe.me-2
+              | Explore Destinations
+
+          .mt-4.text-muted
+            p Need help? 
+              a.text-decoration-none(href='/helpdesk') Contact our support team

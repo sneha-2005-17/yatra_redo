@@ -1,0 +1,43 @@
+//- file: location-rishikesh.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Rishikesh
+      p.lead Yoga Capital of the World - Adventure & Spirituality
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900&h=450&fit=crop&auto=format&q=80', alt='Rishikesh Ganges')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star-half-alt.text-warning
+            small.text-muted &nbsp; (4.6 Stars based on 7,200 Reviews)
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Famous for yoga, meditation, and adventure sports along the holy Ganges river. Perfect blend of spirituality and thrill-seeking activities.
+          p.text-justify **Must-Do:** River rafting, yoga sessions, Laxman Jhula, and evening Ganga Aarti.
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Spiritual Adventure
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(onclick="addToItinerary('Rishikesh')") + Add to Itinerary
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

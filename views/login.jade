@@ -1,0 +1,79 @@
+//- file: login.jade
+extends layout
+
+block content
+  - var title = 'Login - Yatra'
+  .row.justify-content-center
+    .col-md-6.col-lg-4
+      .card.shadow-lg
+        .card-body.p-5
+          .text-center.mb-4
+            h2.card-title 
+              i.fas.fa-plane.text-primary.me-2
+              | Welcome Back
+            p.text-muted Sign in with any email and password
+            .alert.alert-info.small
+              i.fas.fa-info-circle.me-2
+              | Demo: Enter any credentials to login
+
+          if typeof error !== 'undefined' && error
+            .alert.alert-danger
+              i.fas.fa-exclamation-circle.me-2
+              span= error
+
+          form#loginForm(action="/login", method="post")
+            .mb-3
+              label.form-label(for="email") Email Address
+              .input-group
+                span.input-group-text
+                  i.fas.fa-envelope
+                input.form-control#email(name="email", 
+                  type="email", 
+                  placeholder="Enter any email",
+                  value="demo@example.com",
+                  required
+                )
+
+            .mb-3
+              label.form-label(for="password") Password
+              .input-group
+                span.input-group-text
+                  i.fas.fa-lock
+                input.form-control#password(name="password", 
+                  type="password", 
+                  placeholder="Enter any password",
+                  value="password",
+                  required
+                )
+
+            .mb-3.form-check
+              input.form-check-input#rememberMe(type="checkbox", name="rememberMe", checked)
+              label.form-check-label(for="rememberMe") Remember me
+
+            .d-grid.mb-3
+              button.btn.btn-primary.btn-lg(type="submit")
+                i.fas.fa-sign-in-alt.me-2
+                | Sign In
+
+            .text-center.mb-3
+              a.text-decoration-none(href="#") Forgot password?
+
+          // Demo Credentials Section
+          .card.bg-light
+            .card-body
+              h6.small.text-muted Demo Credentials:
+              .small
+                .mb-1 Any email: <strong>your@email.com</strong>
+                .mb-1 Any password: <strong>anything</strong>
+                .text-muted Or leave the defaults above
+
+          hr.my-4
+
+          .text-center
+            p Don't have an account? 
+              a.text-decoration-none(href="/signup") Sign up here
+
+block scripts
+  script(src="/javascripts/auth.js")
+
+

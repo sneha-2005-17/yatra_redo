@@ -1,0 +1,45 @@
+//- file: destinations/location-tajmahal.jade (Template for a specific location detail page)
+//- This template is reused for /location-munnar, /location-charminar, etc. (see app.js)
+extends ../layout
+
+block content .row.mb-4.align-items-center .col-md-8 // Title is passed from app.js (e.g., "Destination: Taj Mahal") h1.display-4 #{title} p.lead.text-muted One of the Seven Wonders of the World, a symbol of eternal love. .mb-3 span.badge.bg-primary History span.badge.bg-info.ms-2 Monument span.badge.bg-success.ms-2 🇮🇳 India
+
+    .col-md-4.text-end
+        // Calls the new JS function, which now uses a non-blocking notification
+        button.btn.btn-warning.btn-lg(onclick="addToItinerary('Taj Mahal Visit')")
+            i.fas.fa-calendar-plus
+            | &nbsp; Add to Itinerary
+
+// === Hero Image & Overview ===
+.row.mb-5
+    .col-12
+        .card.shadow-lg
+            img.card-img-top(src='https://placehold.co/1200x400/FF5722/FFFFFF?text=Taj+Mahal+Image', alt='Taj Mahal Hero Image', style='object-fit: cover;')
+            .card-body
+                h5.card-title Quick Facts
+                ul.list-group.list-group-flush.small
+                    li.list-group-item: strong Location: &nbsp; Agre, Uttar Pradesh, India
+                    li.list-group-item: strong Entry Fee: &nbsp; Varies (approx. ₹1100 for foreigners)
+                    li.list-group-item: strong Best Time to Visit: &nbsp; Sunrise or Sunset
+
+// === Planning & Tips ===
+.row.g-5
+    .col-md-6
+        h3.h5.mb-3 Planning Your Visit
+        ul.list-group.list-group-flush
+            li.list-group-item: i.fas.fa-clock.text-primary &nbsp; **Opening Hours:** Opens 30 minutes before sunrise and closes 30 minutes before sunset. (Closed Fridays).
+            // Footwear tip removed as requested
+            li.list-group-item: i.fas.fa-camera.text-primary &nbsp; **Photography:** Professional equipment is restricted. Tripods are generally not allowed.
+
+    .col-md-6
+        h3.h5.mb-3 Local Services
+        .card.shadow-sm.mb-3
+            .card-body.p-3
+                h6.card-title Nearby Hotels
+                p.card-text.small Find the closest 5-star or budget accommodation.
+                a.btn.btn-sm.btn-outline-info(href='/hotels') Browse Hotels
+        .card.shadow-sm
+            .card-body.p-3
+                h6.card-title Local Transport
+                p.card-text.small Book an auto-rickshaw or taxi for the day.
+                a.btn.btn-sm.btn-outline-info(href='/rentals') View Rentals

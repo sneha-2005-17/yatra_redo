@@ -1,0 +1,173 @@
+//- file: explore.jade
+extends layout
+
+block content
+  // === Hero Section ===
+  .row.mb-4
+    .col-12
+      .bg-gradient.text-white.rounded.p-4(style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);')
+        h1.display-5.fw-bold.mb-3 Explore Amazing Destinations
+        p.lead.mb-4 Discover breathtaking places, hidden gems, and unforgettable experiences tailored to your travel dreams.
+        
+        // Search Bar
+        .row.justify-content-center
+          .col-md-8
+            .input-group.input-group-lg
+              input#searchInput.form-control(type='search', placeholder='Search destinations, cities, or activities...', style='border-radius: 25px 0 0 25px;')
+              button.btn.btn-warning(type='button', onclick='handleDestinationSearch()', style='border-radius: 0 25px 25px 0;')
+                i.fas.fa-search.me-2
+                | Search
+
+  // === Filter Tabs ===
+  .row.mb-4
+    .col-12
+      ul.nav.nav-pills.justify-content-center.mb-3.filter-tabs(id='categoryTabs')
+        li.nav-item
+          a.nav-link.active(href='#all', data-bs-toggle='pill', data-category='all') All
+        li.nav-item
+          a.nav-link(href='#beaches', data-bs-toggle='pill', data-category='beaches') 🏖️ Beaches
+        li.nav-item
+          a.nav-link(href='#mountains', data-bs-toggle='pill', data-category='mountains') 🏔️ Mountains
+        li.nav-item
+          a.nav-link(href='#cities', data-bs-toggle='pill', data-category='cities') 🏙️ Cities
+        li.nav-item
+          a.nav-link(href='#heritage', data-bs-toggle='pill', data-category='heritage') 🏛️ Heritage
+
+  // === Destinations Grid ===
+  .row.mb-4
+    .col-12
+      h3.h5.mb-3 Popular Destinations
+    - var destinations = [{name: 'Goa', category: 'beaches', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.8', reviews: '15.2k', price: '₹3,500', description: 'Golden beaches & vibrant nightlife'}, {name: 'Munnar', category: 'mountains', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.7', reviews: '8.9k', price: '₹2,800', description: 'Tea gardens & misty hills'}, {name: 'Delhi', category: 'cities', img: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.5', reviews: '22.1k', price: '₹4,200', description: 'Historic capital with modern charm'}, {name: 'Jaipur', category: 'heritage', img: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.6', reviews: '12.3k', price: '₹3,200', description: 'Pink city of royal palaces'}, {name: 'Kerala Backwaters', category: 'beaches', img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.9', reviews: '6.7k', price: '₹5,500', description: 'Serene houseboats & coconut groves'}, {name: 'Manali', category: 'mountains', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop&auto=format&q=80', rating: '4.4', reviews: '9.8k', price: '₹3,800', description: 'Snow-capped peaks & adventure sports'}]
+    
+    #destinationsGrid.row.g-3
+      each d in destinations
+        .col-12.col-md-6.col-lg-4.destination-card(data-category=d.category)
+          .card.h-100.shadow-sm.border-0(style='transition: all 0.3s ease; cursor: pointer;', onmouseover='this.style.transform="translateY(-5px)"; this.style.boxShadow="0 8px 25px rgba(0,0,0,0.15)"', onmouseout='this.style.transform="translateY(0)"; this.style.boxShadow="0 2px 10px rgba(0,0,0,0.1)"')
+            .position-relative
+              img.card-img-top(src=d.img, alt=d.name, style='height:200px;object-fit:cover;')
+              .position-absolute.top-0.end-0.m-2
+                span.badge.bg-success.rounded-pill
+                  i.fas.fa-star.me-1
+                  = d.rating
+              .position-absolute.bottom-0.start-0.m-2
+                span.badge.bg-dark.bg-opacity-75.rounded-pill= d.price + '/night'
+            .card-body.p-3
+              h5.card-title.mb-2.fw-bold= d.name
+              p.card-text.text-muted.small.mb-2= d.description
+              .d-flex.justify-content-between.align-items-center.mb-2
+                small.text-muted
+                  i.fas.fa-users.me-1
+                  = d.reviews + ' reviews'
+                .btn-group(role='group')
+                  button.btn.btn-sm.btn-outline-primary(onclick=`addToWishlist('${d.name}')`)
+                    i.fas.fa-heart
+                  a.btn.btn-sm.btn-primary(href='/location-' + d.name.toLowerCase().replace(/\s+/g, '-')) Explore
+
+  // === Popular Activities ===
+  .row.mb-4
+    .col-12
+      h3.h5.mb-3 Popular Activities
+    - var activities = [{name: 'Beach Hopping', icon: 'fas fa-umbrella-beach', color: 'primary'}, {name: 'Mountain Trekking', icon: 'fas fa-hiking', color: 'success'}, {name: 'Cultural Tours', icon: 'fas fa-landmark', color: 'warning'}, {name: 'Food Tours', icon: 'fas fa-utensils', color: 'danger'}, {name: 'Adventure Sports', icon: 'fas fa-parachute-box', color: 'info'}, {name: 'Photography', icon: 'fas fa-camera', color: 'secondary'}]
+    .row.g-3
+      each activity in activities
+        .col-6.col-md-4.col-lg-2
+          .card.text-center.border-0.bg-light.h-100(style='transition: all 0.2s ease;', onmouseover='this.style.backgroundColor="#f8f9fa"; this.style.transform="scale(1.05)"', onmouseout='this.style.backgroundColor="#f8f9fa"; this.style.transform="scale(1)"')
+            .card-body.py-3
+              i(class=activity.icon + ' fa-2x text-' + activity.color + ' mb-2')
+              h6.card-title.small.mb-0= activity.name
+
+  // === Travel Tips ===
+  .row.mb-4
+    .col-12
+      .card.border-0.bg-light
+        .card-body.p-4
+          h3.h5.mb-3
+            i.fas.fa-lightbulb.text-warning.me-2
+            | Travel Tips & Recommendations
+          .row.g-3
+            .col-md-4
+              .d-flex.align-items-start
+                i.fas.fa-calendar-alt.text-primary.me-3.mt-1
+                div
+                  h6.mb-1 Best Time to Travel
+                  small.text-muted October to March offers pleasant weather across most destinations
+            .col-md-4
+              .d-flex.align-items-start
+                i.fas.fa-wallet.text-success.me-3.mt-1
+                div
+                  h6.mb-1 Budget Planning
+                  small.text-muted Book 2-3 weeks in advance for better deals on hotels and transport
+            .col-md-4
+              .d-flex.align-items-start
+                i.fas.fa-shield-alt.text-info.me-3.mt-1
+                div
+                  h6.mb-1 Travel Safety
+                  small.text-muted Check local guidelines and carry necessary documents
+
+block scripts
+  script.
+    // Enhanced search functionality
+    function handleDestinationSearch() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query === '') {
+        showNotification('Please enter a destination to search', 'warning');
+        return;
+      }
+      showNotification(`Searching for "${query}"...`, 'info');
+      // Filter destinations based on search
+      filterDestinations(query);
+    }
+
+    // Filter destinations by category or search
+    function filterDestinations(searchQuery = '') {
+      const cards = document.querySelectorAll('.destination-card');
+      const activeCategory = document.querySelector('.nav-link.active').dataset.category;
+      
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.querySelector('.card-title').textContent.toLowerCase();
+        const description = card.querySelector('.card-text').textContent.toLowerCase();
+        
+        const matchesCategory = activeCategory === 'all' || category === activeCategory;
+        const matchesSearch = searchQuery === '' || 
+          name.includes(searchQuery.toLowerCase()) || 
+          description.includes(searchQuery.toLowerCase());
+        
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'block';
+          card.style.animation = 'fadeIn 0.3s ease-in-out';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Add to wishlist functionality
+    function addToWishlist(destination) {
+      showNotification(`${destination} added to your wishlist! ❤️`, 'success');
+    }
+
+    // Category filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryLinks = document.querySelectorAll('#categoryTabs .nav-link');
+      
+      categoryLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Update active state
+          categoryLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filter destinations
+          filterDestinations();
+        });
+      });
+
+      // Search on Enter key
+      document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          handleDestinationSearch();
+        }
+      });
+    });

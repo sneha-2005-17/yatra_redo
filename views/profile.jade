@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  .row.justify-content-center
+    .col-md-6
+      .card.shadow-sm
+        .card-body.text-center
+          .mb-3
+            .user-avatar(style='font-size: 4rem;') 👤
+          h5.card-title#userName Traveler
+          p.text-muted#userEmail traveler@example.com
+
+          .d-grid.gap-2.mt-3
+            button.btn.btn-outline-secondary.btn-sm(onclick='logout()')
+              i.fas.fa-sign-out-alt.me-1
+              | Logout
+
+block scripts
+  script.
+    function logout(){
+      try { window.location.href = '/logout'; } catch(e) {}
+    }

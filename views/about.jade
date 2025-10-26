@@ -1,0 +1,35 @@
+//- file: about.pug (or about.jade)
+extends layout
+
+block content
+  .row
+    .col-12
+      h1.mb-4 About Yatra 🌍
+      p.lead.text-muted Our vision is to redefine travel planning by offering personalized, seamless, and integrated journeys.
+
+  .row.mt-5.g-5
+    .col-md-6
+      h2.h4 Our Mission: Redefining Travel Planning
+      p.text-justify At Yatra, we envision a world where **personalized travel is accessible to everyone.** Our platform goes beyond simple booking, offering an intuitive and comprehensive solution for planning unforgettable journeys.
+      p.text-justify We aim to achieve this through **AI-based Itinerary Logic** and **Seamless Planning** features, empowering adventurers to craft their perfect trips.
+
+    .col-md-6
+      h2.h4 Core Values
+      ul.list-group.list-group-flush
+        li.list-group-item.fw-bold 
+          i.fas.fa-heart.text-danger
+          |  Personalization
+        li.list-group-item.fw-bold
+          i.fas.fa-bolt.text-warning
+          |  Efficiency
+        li.list-group-item.fw-bold
+          i.fas.fa-cogs.text-primary
+          |  Integration
+        li.list-group-item.fw-bold
+          i.fas.fa-users.text-success
+          |  Collaboration
+
+  .row.mt-5
+    .col-12.text-center.mt-4
+      h2.h4 Join Our Journey
+      a.btn.btn-lg.btn-info(href='/helpdesk') Contact Our Team

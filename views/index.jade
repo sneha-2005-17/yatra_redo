@@ -1,0 +1,47 @@
+//- file: index.jade (This is your modern Dashboard/Homepage)
+extends layout
+
+block content .row.mb-5.text-center .col-12 h2.display-5 Welcome to Yatra! p.lead Your journey to personalized travel starts here.
+
+// === 1. SEARCH BAR (The primary App input) ===
+.row.justify-content-center.mb-5
+    .col-12.col-lg-8
+        .input-group.input-group-lg.shadow-lg.rounded-pill
+            input.form-control.rounded-pill-start(type='search', placeholder='Search City, Destination, or Interest...', aria-label='Search')
+            // **Uses JavaScript function handleSearch() from layout.jade**
+            button.btn.btn-primary.rounded-pill-end(type='button', onclick='handleSearch()')
+                i.fas.fa-search
+                | &nbsp; Search Trip
+
+// === 2. POPULAR DESTINATIONS (Visual Cards) ===
+.row.mb-4
+    .col-12
+        h3.h4.mb-4 Popular Destinations
+
+.row.g-4
+    // Munnar Card
+    .col-12.col-md-4
+        .card.h-100.shadow-sm
+            img.card-img-top(src='https://placehold.co/400x200/4CAF50/FFFFFF?text=Munnar', alt='Munnar')
+            .card-body
+                h5.card-title Munnar, Kerala
+                p.card-text.small.text-muted Tea Gardens & Hill Stations
+                a.btn.btn-sm.btn-outline-primary(href='/location-munnar') View Destination
+
+    // Charminar/Hyderabad Card
+    .col-12.col-md-4
+        .card.h-100.shadow-sm
+            img.card-img-top(src='https://placehold.co/400x200/FF9800/FFFFFF?text=Charminar', alt='Charminar')
+            .card-body
+                h5.card-title Charminar, Hyderabad
+                p.card-text.small.text-muted History & Biryani
+                a.btn.btn-sm.btn-outline-primary(href='/location-charminar') View Destination
+
+    // Goa Card
+    .col-12.col-md-4
+        .card.h-100.shadow-sm
+            img.card-img-top(src='https://placehold.co/400x200/2196F3/FFFFFF?text=Goa', alt='Goa')
+            .card-body
+                h5.card-title Goa Beaches
+                p.card-text.small.text-muted Sun, Sand, and Sea
+                a.btn.btn-sm.btn-outline-primary(href='/location-goa') View Destination

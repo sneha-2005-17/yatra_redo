@@ -1,0 +1,130 @@
+//- file: signup.jade
+extends layout
+
+block content
+  - var title = 'Sign Up - Yatra'
+  .row.justify-content-center
+    .col-md-8.col-lg-6
+      .card.shadow-lg
+        .card-body.p-5
+          .text-center.mb-4
+            h2.card-title 
+              i.fas.fa-user-plus.text-primary.me-2
+              | Create Account
+            p.text-muted Join Yatra - Any information works for demo
+            .alert.alert-info.small
+              i.fas.fa-info-circle.me-2
+              | Demo: Fill any information to create account
+
+          if typeof error !== 'undefined' && error
+            .alert.alert-danger
+              i.fas.fa-exclamation-circle.me-2
+              span= error
+
+          form#signupForm(action="/signup", method="post")
+            .row
+              .col-md-6.mb-3
+                label.form-label(for="firstName") First Name
+                .input-group
+                  span.input-group-text
+                    i.fas.fa-user
+                  input.form-control#firstName(name="firstName", 
+                    type="text", 
+                    placeholder="Your first name",
+                    value="John",
+                    required
+                  )
+
+              .col-md-6.mb-3
+                label.form-label(for="lastName") Last Name
+                .input-group
+                  span.input-group-text
+                    i.fas.fa-user
+                  input.form-control#lastName(name="lastName", 
+                    type="text", 
+                    placeholder="Your last name",
+                    value="Doe",
+                    required
+                  )
+
+            .mb-3
+              label.form-label(for="email") Email Address
+              .input-group
+                span.input-group-text
+                  i.fas.fa-envelope
+                input.form-control#email(name="email", 
+                  type="email", 
+                  placeholder="Enter any email",
+                  value="john.doe@example.com",
+                  required
+                )
+
+            .mb-3
+              label.form-label(for="phone") Phone Number
+              .input-group
+                span.input-group-text
+                  i.fas.fa-phone
+                input.form-control#phone(name="phone", 
+                  type="tel", 
+                  placeholder="Enter phone number",
+                  value="+91 9876543210",
+                  required
+                )
+
+            .mb-3
+              label.form-label(for="password") Password
+              .input-group
+                span.input-group-text
+                  i.fas.fa-lock
+                input.form-control#password(name="password", 
+                  type="password", 
+                  placeholder="Create a password",
+                  value="password123",
+                  required
+                )
+              .form-text.small.text-muted Any password works for demo
+
+            .mb-3
+              label.form-label(for="confirmPassword") Confirm Password
+              .input-group
+                span.input-group-text
+                  i.fas.fa-lock
+                input.form-control#confirmPassword(name="confirmPassword", 
+                  type="password", 
+                  placeholder="Confirm your password",
+                  value="password123",
+                  required
+                )
+
+            .mb-3.form-check
+              input.form-check-input#terms(type="checkbox", name="terms", checked, required)
+              label.form-check-label(for="terms") 
+                | I agree to the 
+                a(href="#") Terms of Service
+                |  and 
+                a(href="#") Privacy Policy
+
+            .d-grid.mb-3
+              button.btn.btn-primary.btn-lg(type="submit")
+                i.fas.fa-user-plus.me-2
+                | Create Account
+
+          // Quick Signup Demo
+          .card.bg-light.mt-3
+            .card-body.text-center
+              h6.small.text-muted Quick Demo:
+              .d-grid.gap-2
+                button.btn.btn-outline-secondary.btn-sm(type="button", onclick="fillDemoData()")
+                  i.fas.fa-bolt.me-2
+                  | Fill Random Demo Data
+
+          hr.my-4
+
+          .text-center
+            p Already have an account? 
+              a.text-decoration-none(href="/login") Sign in here
+
+block scripts
+  script(src="/javascripts/auth.js")
+
+

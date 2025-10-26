@@ -1,0 +1,151 @@
+//- file: dashboard.jade
+extends layout
+
+block content
+  - var title = 'Yatra - A Travel Planner'
+
+  // HERO: Logo + Heading + Search
+  .container.mt-4
+    .row.align-items-center.mb-4
+      .col-md-3.text-center
+        // Logo (text + small badge)
+        .d-flex.flex-column.align-items-center
+          img(src='/images/logo%5B1%5D.jpg', alt='Yatra Logo', style='height:84px; width:auto; object-fit:contain;')
+          small.text-muted.mt-2 Yatra
+      .col-md-6
+        h1.mb-1 Yatra - a travel planner
+        p.lead.text-muted.mb-3 Plan trips, compare prices and save your favorites
+        // Search bar
+        form#dashboardSearch(role='search')
+          .row.g-2
+            .col-md-5.col-12
+              input.form-control(type='search', id='searchDestination', placeholder='Where do you want to go? e.g., Goa, Munnar')
+            .col-md-3.col-6
+              input.form-control(type='date', id='searchDate')
+            .col-md-2.col-6
+              select.form-select(id='searchGuests')
+                option(value='1') 1 Guest
+                option(value='2', selected) 2 Guests
+                option(value='3') 3 Guests
+                option(value='4') 4+ Guests
+            .col-md-2.col-12
+              .d-grid
+                button.btn.btn-primary(type='submit')
+                  i.fas.fa-search.me-2
+                  | Search
+      .col-md-3.d-none.d-md-block
+        // Quick links or promotions
+        .card.h-100.shadow-sm
+          .card-body.text-center
+            h6.mb-2 Featured Deals
+            p.small.text-muted Save up to 30% on summer bookings
+
+  // Quick actions row (moved above)
+  .container.mb-4
+    .row.g-3
+      .col-sm-6.col-md-3
+        a.btn.btn-outline-primary.w-100(href='/explore')
+          i.fas.fa-globe.me-2
+          | Explore Destinations
+      .col-sm-6.col-md-3
+        a.btn.btn-outline-success.w-100(href='/transport')
+          i.fas.fa-bus.me-2
+          | Book Transport
+      .col-sm-6.col-md-3
+        a.btn.btn-outline-warning.w-100(href='/hotels')
+          i.fas.fa-hotel.me-2
+          | Find Hotels
+      .col-sm-6.col-md-3
+        a.btn.btn-outline-info.w-100(href='/rentals')
+          i.fas.fa-car.me-2
+          | Rent Vehicles
+
+  // About the application
+  .container.mb-4
+    .row
+      .col-12
+        .card.shadow-sm
+          .card-body
+            h5.mb-2 About Yatra
+            p.small.text-muted
+              | Yatra is a simple travel planner that helps you explore destinations, find hotels and transport, and manage trip essentials in one place. 
+              | This demo app includes working flows for signup/login, searching and booking hotels and transport, submitting reviews, and contacting helpdesk.
+
+  // PHOTO GALLERY: Bootstrap Carousel (4 slides)
+  .row.mb-4
+    .col-12
+      .card.shadow-sm
+        .card-body.p-0
+          #dashboardCarousel.carousel.slide(data-bs-ride='carousel')
+            .carousel-indicators
+              button(type='button', data-bs-target='#dashboardCarousel', data-bs-slide-to='0', class='active', aria-current='true', aria-label='Slide 1')
+              button(type='button', data-bs-target='#dashboardCarousel', data-bs-slide-to='1', aria-label='Slide 2')
+              button(type='button', data-bs-target='#dashboardCarousel', data-bs-slide-to='2', aria-label='Slide 3')
+            .carousel-inner
+              .carousel-item.active
+                img.d-block.w-100(src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=60', alt='Beach sunset')
+                .carousel-caption.d-none.d-md-block
+                  h5 Goa Beaches
+                  p.small.text-white Enjoy golden sands and vibrant nightlife
+              .carousel-item
+                img.d-block.w-100(src='https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=60', alt='Mountain view')
+                .carousel-caption.d-none.d-md-block
+                  h5 Munnar Hills
+                  p.small.text-white Lush tea gardens and cool weather
+              .carousel-item
+                img.d-block.w-100(src='https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=60', alt='City skyline')
+                .carousel-caption.d-none.d-md-block
+                  h5 City Breaks
+                  p.small.text-white Food, shopping and nightlife
+            button.carousel-control-prev(type='button', data-bs-target='#dashboardCarousel', data-bs-slide='prev')
+              span.carousel-control-prev-icon(aria-hidden='true')
+              span.visually-hidden Previous
+            button.carousel-control-next(type='button', data-bs-target='#dashboardCarousel', data-bs-slide='next')
+              span.carousel-control-next-icon(aria-hidden='true')
+              span.visually-hidden Next
+
+
+
+block scripts
+  script.
+    // Keep carousel cycling every 4 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+      var carouselEl = document.getElementById('dashboardCarousel');
+      if (carouselEl && bootstrap && bootstrap.Carousel) {
+        new bootstrap.Carousel(carouselEl, { interval: 4000, ride: 'carousel' });
+      }
+
+      // Dashboard search handler
+      var dashboardSearch = document.getElementById('dashboardSearch');
+      if (dashboardSearch) {
+        dashboardSearch.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var dest = document.getElementById('searchDestination').value;
+          var date = document.getElementById('searchDate').value;
+          var guests = document.getElementById('searchGuests').value;
+          if (!dest) {
+            showNotification('Please enter a destination to search', 'warning');
+            return;
+          }
+          showNotification('Searching for ' + dest + '...', 'info');
+          // Redirect to explore with query params (demo)
+          setTimeout(function() {
+            window.location.href = '/explore?dest=' + encodeURIComponent(dest) + '&date=' + encodeURIComponent(date) + '&guests=' + encodeURIComponent(guests);
+          }, 800);
+        });
+      }
+    });
+
+    // Logout action for the profile card button
+    function logout(){
+      try { window.location.href = '/logout'; } catch (e) {}
+    }
+
+    // Basic Edit Profile handler to avoid errors
+    function editProfile(){
+      if (typeof showNotification === 'function') {
+        showNotification('Profile editing coming soon.', 'info');
+      }
+    }
+
+

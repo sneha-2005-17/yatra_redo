@@ -1,0 +1,32 @@
+//- file: book-services.jade
+extends layout
+
+block content
+  - var title = 'Book Services'
+
+  .row
+    .col-12
+      h1.mb-3 Book Services
+      p.text-muted Choose a service to book. Use the tabs below.
+
+  // Tabs
+  ul.nav.nav-tabs.mb-3(role='tablist')
+    li.nav-item
+      a.nav-link.active(data-bs-toggle='tab', href='#tab-transport', role='tab') Transport
+    li.nav-item
+      a.nav-link(data-bs-toggle='tab', href='#tab-hotels', role='tab') Hotels
+    li.nav-item
+      a.nav-link(data-bs-toggle='tab', href='#tab-cars', role='tab') Cars & Rentals
+
+  .tab-content
+    // Transport
+    .tab-pane.fade.show.active#tab-transport(role='tabpanel')
+      include transport
+
+    // Hotels
+    .tab-pane.fade#tab-hotels(role='tabpanel')
+      include hotels
+
+    // Cars & Rentals
+    .tab-pane.fade#tab-cars(role='tabpanel')
+      include rentals

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Hyderabad">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7b5cc7"/>
+      <stop offset="100%" stop-color="#4b2c8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#g)"/>
+  <rect x="440" y="280" width="320" height="220" rx="12" fill="#efe7fb"/>
+  <circle cx="480" cy="260" r="22" fill="#efe7fb"/>
+  <circle cx="720" cy="260" r="22" fill="#efe7fb"/>
+  <rect x="540" y="260" width="120" height="18" fill="#efe7fb"/>
+  <text x="60" y="120" font-family="Segoe UI, Roboto, Arial" font-size="60" fill="#efe6ff" font-weight="600">Hyderabad</text>
+  <text x="60" y="180" font-family="Segoe UI, Roboto, Arial" font-size="26" fill="#efe6ff">Charminar • Banjara Hills</text>
+</svg>

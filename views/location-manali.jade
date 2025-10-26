@@ -1,0 +1,94 @@
+//- file: location-manali.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Manali
+      p.lead Valley of the Gods - Adventure & Snow-Capped Peaks
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=900&h=450&fit=crop', alt='Manali Mountains')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star-half-alt.text-warning
+            small.text-muted &nbsp; (4.4 Stars based on 9,800 Reviews)
+          p.address.text-muted Manali, Himachal Pradesh, India
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Nestled in the Himalayas, Manali offers breathtaking mountain views, adventure sports, and serene landscapes. Perfect for both thrill-seekers and nature lovers.
+          p.text-justify **Must-Visit:** Rohtang Pass, Solang Valley, Hadimba Temple, and Old Manali.
+
+      // Hotels Section
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🏔️ Mountain Resorts
+          .row.g-3
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop', alt='Mountain Resort')
+                .card-body
+                  h5.card-title Himalayan Resort
+                  p.card-text.small ⭐⭐⭐⭐⭐ 4.6 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹4,500/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Manali') Book Now
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=300&h=200&fit=crop', alt='Valley View Hotel')
+                .card-body
+                  h5.card-title Valley View Hotel
+                  p.card-text.small ⭐⭐⭐⭐ 4.2 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹3,800/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Manali') Book Now
+
+      // Adventure Activities
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🎿 Adventure Activities
+          .row.g-3
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-skiing.fa-2x.text-primary.mb-2
+                  h5.card-title Skiing
+                  p.card-text From ₹2,500
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-parachute-box.fa-2x.text-success.mb-2
+                  h5.card-title Paragliding
+                  p.card-text From ₹3,200
+            .col-md-4
+              .card.text-center.shadow-sm
+                .card-body
+                  i.fas.fa-mountain.fa-2x.text-warning.mb-2
+                  h5.card-title Trekking
+                  p.card-text From ₹1,800
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Mountain Adventure
+          p.lead.mb-3 **Yatra** guides you through Himalayan adventures.
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(type='button', onclick="addToItinerary('Manali, Himachal Pradesh')") **+ Add to Itinerary**
+          p.small.text-muted.text-center Experience the thrill of mountain adventures and scenic beauty.
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

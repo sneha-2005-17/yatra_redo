@@ -1,0 +1,245 @@
+//- file: rentals.jade
+extends layout
+
+block content
+  .row
+    .col-12
+      h1.mb-4 Car & Bike Rentals 🚗🏍️
+      p.lead.text-muted Book a vehicle for local exploration and road trips.
+
+  // Rental Search Form
+  .card.shadow-sm.p-4.mb-4
+    h5.card-title Find Rental Vehicles
+    form#rentalSearchForm
+      .row.g-3
+        .col-md-3
+          input.form-control#pickupLocation(type='text', placeholder='Pickup Location', required)
+        .col-md-2
+          input.form-control#pickupDate(type='date', required)
+        .col-md-2
+          input.form-control#dropoffDate(type='date', required)
+        .col-md-2
+          select.form-select#vehicleType
+            option(value='all') All Vehicles
+            option(value='car') Cars Only
+            option(value='bike') Bikes Only
+            option(value='scooter') Scooters Only
+        .col-md-2
+          select.form-select#transmission
+            option(value='all') Any Transmission
+            option(value='automatic') Automatic
+            option(value='manual') Manual
+        .col-md-1
+          button.btn.btn-warning.w-100(type='submit') Search
+
+  // Vehicle Results
+  #vehicleResults
+    h4.h6.mb-3 Available Vehicles
+    .row.g-4
+      // Cars
+      .col-md-6.vehicle-card(data-type='car', data-transmission='automatic')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Honda City
+                  span.badge.bg-success Automatic
+                p.card-text.small.text-muted#carLocation1
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 5 Seats | 
+                  i.fas.fa-snowflake.me-1 AC | 
+                  i.fas.fa-cog.me-1 Auto
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹1,800/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Honda City", "car", 1800)') Book Now
+
+      .col-md-6.vehicle-card(data-type='car', data-transmission='manual')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Toyota Fortuner
+                  span.badge.bg-warning Manual
+                p.card-text.small.text-muted#carLocation2
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 7 Seats | 
+                  i.fas.fa-snowflake.me-1 AC | 
+                  i.fas.fa-cog.me-1 Manual
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹3,500/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Toyota Fortuner", "car", 3500)') Book Now
+
+      .col-md-6.vehicle-card(data-type='car', data-transmission='automatic')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 BMW 3 Series
+                  span.badge.bg-info Automatic
+                p.card-text.small.text-muted#carLocation3
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 5 Seats | 
+                  i.fas.fa-snowflake.me-1 AC | 
+                  i.fas.fa-cog.me-1 Auto
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹6,500/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("BMW 3 Series", "car", 6500)') Book Now
+
+      .col-md-6.vehicle-card(data-type='car', data-transmission='manual')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Maruti Swift
+                  span.badge.bg-success Manual
+                p.card-text.small.text-muted#carLocation4
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 5 Seats | 
+                  i.fas.fa-snowflake.me-1 AC | 
+                  i.fas.fa-cog.me-1 Manual
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹1,200/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Maruti Swift", "car", 1200)') Book Now
+
+      // Bikes
+      .col-md-6.vehicle-card(data-type='bike', data-transmission='manual')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Royal Enfield Classic 350
+                  span.badge.bg-warning Manual
+                p.card-text.small.text-muted#bikeLocation1
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 2 Seats | 
+                  i.fas.fa-cog.me-1 Manual | 
+                  i.fas.fa-shield-alt.me-1 Helmet Included
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹800/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Royal Enfield Classic 350", "bike", 800)') Book Now
+
+      .col-md-6.vehicle-card(data-type='bike', data-transmission='manual')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Honda CB350
+                  span.badge.bg-success Manual
+                p.card-text.small.text-muted#bikeLocation2
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 2 Seats | 
+                  i.fas.fa-cog.me-1 Manual | 
+                  i.fas.fa-shield-alt.me-1 Helmet Included
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹600/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Honda CB350", "bike", 600)') Book Now
+
+      // Scooters
+      .col-md-6.vehicle-card(data-type='scooter', data-transmission='automatic')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 Honda Activa 6G
+                  span.badge.bg-success Automatic
+                p.card-text.small.text-muted#scooterLocation1
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 2 Seats | 
+                  i.fas.fa-cog.me-1 Auto | 
+                  i.fas.fa-shield-alt.me-1 2 Helmets
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹450/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("Honda Activa 6G", "scooter", 450)') Book Now
+
+      .col-md-6.vehicle-card(data-type='scooter', data-transmission='automatic')
+        .card.shadow-sm.h-100
+          .card-body.p-3
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  h5.card-title.mb-0 TVS Jupiter
+                  span.badge.bg-info Automatic
+                p.card-text.small.text-muted#scooterLocation2
+                  i.fas.fa-map-marker-alt.me-1 Enter pickup location
+                p.card-text.small.text-muted
+                  i.fas.fa-users.me-1 2 Seats | 
+                  i.fas.fa-cog.me-1 Auto | 
+                  i.fas.fa-shield-alt.me-1 2 Helmets
+                .d-flex.justify-content-between.align-items-center
+                  .h5.text-primary.mb-0 ₹400/day
+                  button.btn.btn-success.btn-sm(onclick='bookVehicle("TVS Jupiter", "scooter", 400)') Book Now
+
+block scripts
+  script.
+    document.getElementById('rentalSearchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const pickupLocation = document.getElementById('pickupLocation').value;
+      const pickupDate = document.getElementById('pickupDate').value;
+      const vehicleType = document.getElementById('vehicleType').value;
+      const transmission = document.getElementById('transmission').value;
+      
+      // Update all location displays
+      document.querySelectorAll('[id^="carLocation"], [id^="bikeLocation"], [id^="scooterLocation"]').forEach(el => {
+        el.innerHTML = `<i class="fas fa-map-marker-alt me-1"></i> ${pickupLocation} | Pickup: ${pickupDate}`;
+      });
+      
+      // Filter vehicles based on type and transmission
+      document.querySelectorAll('.vehicle-card').forEach(card => {
+        const typeMatch = vehicleType === 'all' || card.dataset.type === vehicleType;
+        const transmissionMatch = transmission === 'all' || card.dataset.transmission === transmission;
+        
+        if (typeMatch && transmissionMatch) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      showNotification(`Found ${vehicleType === 'all' ? 'all' : vehicleType} vehicles in ${pickupLocation}`, 'success');
+    });
+    
+    function bookVehicle(vehicleName, type, price) {
+      const bookingId = 'RNT' + Date.now();
+      const pickupLocation = document.getElementById('pickupLocation').value || 'Not selected';
+      const pickupDate = document.getElementById('pickupDate').value || 'Not selected';
+      const dropoffDate = document.getElementById('dropoffDate').value || 'Not selected';
+      
+      let days = 1;
+      if (pickupDate && dropoffDate) {
+        const diff = new Date(dropoffDate) - new Date(pickupDate);
+        days = Math.ceil(diff / (1000*60*60*24)) || 1;
+      }
+      const totalAmount = price * days;
+      
+      const modal = document.createElement('div');
+      modal.innerHTML = `
+        <div class="modal fade" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Vehicle Rental Confirmed! 🎉</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body text-center">
+                <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                <h4>${vehicleName} rental confirmed!</h4>
+                <p class="mb-2"><strong>Booking ID:</strong> ${bookingId}</p>
+                <p class="mb-2"><strong>Pickup Location:</strong> ${pickupLocation}</p>
+                <p class="mb-2"><strong>Duration:</strong> ${days} days</p>
+                <p class="mb-2"><strong>Total Amount:</strong> ₹${totalAmount}</p>
+                <p class="text-muted">Pickup instructions sent to your email</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+      const bsModal = new bootstrap.Modal(modal.querySelector('.modal'));
+      bsModal.show();
+      modal.querySelector('.modal').addEventListener('hidden.bs.modal', () => modal.remove());
+    }
+    
+    // Set min dates
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pickupDate').min = today;
+    document.getElementById('dropoffDate').min = today;

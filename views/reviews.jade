@@ -1,0 +1,111 @@
+extends layout
+
+block content
+    .container
+        .row.mt-4
+            .col-12
+                h1.mb-2 User Reviews & Ratings ⭐
+                p.lead.text-muted See what fellow travelers are saying about destinations and services.
+
+        .row.mt-3
+            .col-12.col-md-8
+                .card.mb-4
+                    .card-body
+                        h5.card-title.mb-3 Add a review
+                        form(action="/reviews" method="post" id="reviewForm")
+                            .mb-3
+                                label.form-label(for="name") Name
+                                input#name.form-control(type="text" name="name" placeholder="Your name" required)
+
+                            .row.mb-3
+                                .col-md-6
+                                    label.form-label(for="rating") Rating
+                                    select#rating.form-select(name="rating" required)
+                                        option(value="") Select rating
+                                        option(value="5") 5 - Excellent
+                                        option(value="4") 4 - Very Good
+                                        option(value="3") 3 - Good
+                                        option(value="2") 2 - Fair
+                                        option(value="1") 1 - Poor
+                                .col-md-6
+                                    label.form-label(for="visitDate") Visit date
+                                    input#visitDate.form-control(type="date" name="visitDate")
+
+                            .mb-3
+                                label.form-label(for="review") Review
+                                textarea#review.form-control(name="review" rows="5" placeholder="Share your experience..." required)
+
+                            .text-end
+                                button.btn.btn-primary(type="submit") Submit review
+
+                h4.mb-3 Latest Traveler Feedback
+                #reviews-list
+                    each item in [{name:'Aman',rating:5,date:'2025-03-12',text:'Great experience — arrive early to avoid queues.'},{name:'Sahana',rating:4,date:'2024-12-22',text:'Beautiful at sunrise, take water and be prepared for crowds.'}]
+                        .card.mb-3
+                            .card-body
+                                h5.card-title= item.name
+                                p.card-text.small.text-muted
+                                    - for (var i=0;i<item.rating;i++)
+                                        i.fas.fa-star.text-warning
+                                    - for (var j=item.rating;j<5;j++)
+                                        i.far.fa-star.text-warning
+                                    |  &nbsp; (#{item.rating}/5 Stars)
+                                p.card-text= item.text
+                                p.card-text.text-end.small - Traveler ID: #YTR0#{Math.floor(Math.random()*900+100)} on #{item.date}
+
+            .col-12.col-md-4
+                .card.mb-3
+                    .card-body
+                        h5.card-title.mb-2 Average Rating
+                        p.mb-2
+                            span.h2 4.6
+                            small.text-muted &nbsp;/ 5
+                        p.text-muted.mb-1.small 1,234 reviews
+                        hr
+                        h6.card-subtitle.mb-2.text-muted.mt-2.mb-3 Share your experience
+                        p.small If you visited any destination through Yatra, please add a review to help others plan their trip.
+                        a.btn.btn-outline-primary.btn-block(href="#reviewForm") Write a review
+
+                .card
+                    .card-body
+                        h6.card-title.mb-3 Top tips
+                        ul.mb-0.small
+                            li Arrive early for fewer crowds
+                            li Carry water, sunscreen and comfortable shoes
+                            li Book entry tickets ahead where possible
+
+block scripts
+    script.
+        (function(){
+            var form = document.getElementById('reviewForm');
+            if(!form) return;
+            form.addEventListener('submit', function(e){
+                try{
+                    e.preventDefault();
+                    var name = document.getElementById('name').value || 'Anonymous';
+                    var rating = parseInt(document.getElementById('rating').value) || 5;
+                    var date = document.getElementById('visitDate').value || new Date().toISOString().slice(0,10);
+                    var reviewText = document.getElementById('review').value || '';
+                    var container = document.getElementById('reviews-list');
+                    if(!container) return form.submit();
+                    var card = document.createElement('div'); card.className='card mb-3';
+                    var body = document.createElement('div'); body.className='card-body';
+                    var h5 = document.createElement('h5'); h5.className='card-title'; h5.textContent = name;
+                    var pmeta = document.createElement('p'); pmeta.className='card-text small text-muted';
+                    var stars='';
+                    for(var i=0;i<rating;i++){ stars += '<i class="fas fa-star text-warning"></i>'; }
+                    for(var j=rating;j<5;j++){ stars += '<i class="far fa-star text-warning"></i>'; }
+                    pmeta.innerHTML = stars + ' &nbsp; ('+rating+'/5 Stars)';
+                    var ptext = document.createElement('p'); ptext.className='card-text'; ptext.textContent = reviewText;
+                    var pfoot = document.createElement('p'); pfoot.className='card-text text-end small'; pfoot.textContent = '- Traveler ID: #YTR0' + Math.floor(Math.random()*900+100) + ' on ' + date;
+                    body.appendChild(h5); body.appendChild(pmeta); body.appendChild(ptext); body.appendChild(pfoot);
+                    card.appendChild(body);
+                    container.insertBefore(card, container.firstChild);
+                    form.reset();
+                }catch(err){
+                    form.submit();
+                }
+            });
+        })();
+
+

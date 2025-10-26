@@ -1,0 +1,43 @@
+//- file: location-andaman-islands.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Andaman Islands
+      p.lead Tropical Paradise - Pristine Beaches & Marine Life
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&h=450&fit=crop&auto=format&q=80', alt='Andaman Beach')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            small.text-muted &nbsp; (4.9 Stars based on 5,800 Reviews)
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Crystal clear waters, white sandy beaches, and vibrant coral reefs make Andaman a tropical paradise. Perfect for water sports and marine adventures.
+          p.text-justify **Must-Experience:** Scuba diving, Radhanagar Beach, Cellular Jail, and snorkeling at Elephant Beach.
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Island Paradise
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(onclick="addToItinerary('Andaman Islands')") + Add to Itinerary
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

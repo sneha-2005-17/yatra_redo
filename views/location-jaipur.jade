@@ -1,0 +1,70 @@
+//- file: location-jaipur.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Jaipur
+      p.lead The Pink City - Royal Heritage of Rajasthan
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1599661046827-dacde6976549?w=900&h=450&fit=crop', alt='Jaipur City Palace')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star-half-alt.text-warning
+            small.text-muted &nbsp; (4.6 Stars based on 12,300 Reviews)
+          p.address.text-muted Jaipur, Rajasthan, India
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Known as the Pink City, Jaipur is famous for its magnificent palaces, forts, and vibrant culture. The city showcases the royal heritage of Rajasthan with stunning architecture and rich traditions.
+          p.text-justify **Must-See:** Hawa Mahal, City Palace, Amber Fort, and Jantar Mantar.
+
+      // Hotels Section
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🏨 Heritage Hotels in Jaipur
+          .row.g-3
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop', alt='Raj Palace Hotel')
+                .card-body
+                  h5.card-title Raj Palace Hotel
+                  p.card-text.small ⭐⭐⭐⭐⭐ 4.7 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹5,800/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Jaipur') Book Now
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=300&h=200&fit=crop', alt='Pink City Inn')
+                .card-body
+                  h5.card-title Pink City Inn
+                  p.card-text.small ⭐⭐⭐⭐ 4.3 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹3,200/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Jaipur') Book Now
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Your Royal Journey
+          p.lead.mb-3 **Yatra** helps you explore the royal heritage of Jaipur.
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(type='button', onclick="addToItinerary('Jaipur, Rajasthan')") **+ Add to Itinerary**
+          p.small.text-muted.text-center Experience the grandeur of Rajasthani culture and architecture.
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }

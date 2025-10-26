@@ -1,0 +1,70 @@
+//- file: location-kerala-backwaters.jade
+extends layout
+
+block content
+  .row.banner.bg-light.pt-4.pb-4
+    .col-12
+      h1.display-4 Kerala Backwaters
+      p.lead God's Own Country - Serene Waterways & Houseboats
+
+  .row
+    .col-12.col-lg-8
+      .row.mb-4
+        .col-12
+          img.img-fluid.rounded.shadow-sm(src='https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=900&h=450&fit=crop', alt='Kerala Backwaters')
+
+      .row.mb-3
+        .col-12
+          p.rating
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            i.fas.fa-star.text-warning
+            small.text-muted &nbsp; (4.9 Stars based on 6,700 Reviews)
+          p.address.text-muted Alleppey & Kumarakom, Kerala, India
+
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 Overview
+          p.text-justify Experience the tranquil beauty of Kerala's backwaters with traditional houseboats, coconut groves, and pristine waterways. Perfect for a peaceful retreat in nature's lap.
+          p.text-justify **Must-Experience:** Houseboat cruise, Kumarakom Bird Sanctuary, and traditional Kerala cuisine.
+
+      // Houseboat Section
+      .row.mb-4
+        .col-12
+          h2.h4.mb-3 🚤 Luxury Houseboats
+          .row.g-3
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop', alt='Premium Houseboat')
+                .card-body
+                  h5.card-title Premium Houseboat
+                  p.card-text.small ⭐⭐⭐⭐⭐ 4.8 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹8,500/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Kerala') Book Now
+            .col-md-6
+              .card.shadow-sm
+                img.card-img-top(src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=300&h=200&fit=crop', alt='Traditional Houseboat')
+                .card-body
+                  h5.card-title Traditional Houseboat
+                  p.card-text.small ⭐⭐⭐⭐ 4.5 Rating
+                  .d-flex.justify-content-between
+                    span.h6.text-success ₹5,500/night
+                    a.btn.btn-sm.btn-success(href='/hotels?destination=Kerala') Book Now
+
+    .col-12.col-lg-4
+      .card.bg-light.shadow-lg.sticky-top(style="top: 20px;")
+        .card-body
+          h2.h5.card-title.text-primary Backwater Bliss
+          p.lead.mb-3 **Yatra** brings you closer to Kerala's natural beauty.
+          .d-grid.gap-2.mb-3
+            button.btn.btn-primary.btn-lg(type='button', onclick="addToItinerary('Kerala Backwaters')") **+ Add to Itinerary**
+          p.small.text-muted.text-center Float through serene waters and experience Kerala's unique culture.
+
+block scripts
+  script.
+    function addToItinerary(destination) {
+      showNotification(`${destination} added to your itinerary!`, 'success');
+    }
